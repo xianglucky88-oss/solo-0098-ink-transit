@@ -1,0 +1,14 @@
+{
+  "name": "solo-0098-ink-transit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.js",
+    "start": "node tools/serve.js",
+    "check": "node tools/check.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

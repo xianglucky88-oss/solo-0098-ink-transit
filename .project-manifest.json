@@ -1,0 +1,358 @@
+{
+  "name": "走笔校样台",
+  "project_shape": "frontend",
+  "modules": [
+    {
+      "id": "domain/artifact",
+      "file": "domain/artifact.js"
+    },
+    {
+      "id": "domain/controls",
+      "file": "domain/controls.js"
+    },
+    {
+      "id": "domain/crossings",
+      "file": "domain/crossings.js"
+    },
+    {
+      "id": "domain/distance",
+      "file": "domain/distance.js"
+    },
+    {
+      "id": "domain/drawing",
+      "file": "domain/drawing.js"
+    },
+    {
+      "id": "domain/drying",
+      "file": "domain/drying.js"
+    },
+    {
+      "id": "domain/format",
+      "file": "domain/format.js"
+    },
+    {
+      "id": "domain/guard",
+      "file": "domain/guard.js"
+    },
+    {
+      "id": "domain/input",
+      "file": "domain/input.js"
+    },
+    {
+      "id": "domain/inspect",
+      "file": "domain/inspect.js"
+    },
+    {
+      "id": "domain/intersection",
+      "file": "domain/intersection.js"
+    },
+    {
+      "id": "domain/orientations",
+      "file": "domain/orientations.js"
+    },
+    {
+      "id": "domain/pipeline",
+      "file": "domain/pipeline.js"
+    },
+    {
+      "id": "domain/product",
+      "file": "domain/product.js"
+    },
+    {
+      "id": "domain/sample",
+      "file": "domain/sample.js"
+    },
+    {
+      "id": "domain/schedule",
+      "file": "domain/schedule.js"
+    },
+    {
+      "id": "domain/svg",
+      "file": "domain/svg.js"
+    },
+    {
+      "id": "domain/timing",
+      "file": "domain/timing.js"
+    },
+    {
+      "id": "domain/totals",
+      "file": "domain/totals.js"
+    },
+    {
+      "id": "domain/views",
+      "file": "domain/views.js"
+    },
+    {
+      "id": "tools/assets",
+      "file": "tools/assets.js"
+    },
+    {
+      "id": "tools/build",
+      "file": "tools/build.js"
+    },
+    {
+      "id": "tools/check",
+      "file": "tools/check.js"
+    },
+    {
+      "id": "tools/modules",
+      "file": "tools/modules.js"
+    },
+    {
+      "id": "tools/serve",
+      "file": "tools/serve.js"
+    },
+    {
+      "id": "tools/usage-check",
+      "file": "tools/usage-check.js"
+    },
+    {
+      "id": "ui/app",
+      "file": "ui/app.js"
+    },
+    {
+      "id": "ui/commands",
+      "file": "ui/commands.js"
+    },
+    {
+      "id": "ui/dom",
+      "file": "ui/dom.js"
+    },
+    {
+      "id": "ui/download",
+      "file": "ui/download.js"
+    },
+    {
+      "id": "ui/exports",
+      "file": "ui/exports.js"
+    },
+    {
+      "id": "ui/inputs",
+      "file": "ui/inputs.js"
+    },
+    {
+      "id": "ui/metrics",
+      "file": "ui/metrics.js"
+    },
+    {
+      "id": "ui/navigation",
+      "file": "ui/navigation.js"
+    },
+    {
+      "id": "ui/proof",
+      "file": "ui/proof.js"
+    },
+    {
+      "id": "ui/read-source",
+      "file": "ui/read-source.js"
+    },
+    {
+      "id": "ui/records",
+      "file": "ui/records.js"
+    },
+    {
+      "id": "ui/screen",
+      "file": "ui/screen.js"
+    },
+    {
+      "id": "ui/session",
+      "file": "ui/session.js"
+    }
+  ],
+  "workflows": [
+    {
+      "id": "job",
+      "name": "笔划作业",
+      "entry": "浏览器工作流“笔划作业”",
+      "steps": [
+        "载入矢量笔划和笔具",
+        "查看工单"
+      ],
+      "success": "各笔划具备墨组、长度和笔具身份",
+      "failure": "拒绝重复标识或无笔具笔划",
+      "verification": "node tools/check.js job",
+      "module_ids": [
+        "domain/input",
+        "domain/distance",
+        "domain/pipeline",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "transit",
+      "name": "抬笔行程",
+      "entry": "浏览器工作流“抬笔行程”",
+      "steps": [
+        "安排下一笔",
+        "查看抬笔行程"
+      ],
+      "success": "按当前末点与下一笔起点核算空程",
+      "failure": "超预算的下一笔不开始",
+      "verification": "node tools/check.js transit",
+      "module_ids": [
+        "domain/timing",
+        "domain/distance",
+        "domain/totals",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "order",
+      "name": "落笔顺序",
+      "entry": "浏览器工作流“落笔顺序”",
+      "steps": [
+        "计算候选方向和可完成时刻",
+        "形成笔序"
+      ],
+      "success": "确定性地先执行预计最早完成的候选",
+      "failure": "无预算可用时记录未排项",
+      "verification": "node tools/check.js order",
+      "module_ids": [
+        "domain/schedule",
+        "domain/timing",
+        "domain/orientations",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "wet",
+      "name": "湿墨交叉",
+      "entry": "浏览器工作流“湿墨交叉”",
+      "steps": [
+        "检测同墨组交叉",
+        "计算下一笔释放刻"
+      ],
+      "success": "交叉且未干的前序笔划阻挡落笔",
+      "failure": "已干或不同墨组不阻挡",
+      "verification": "node tools/check.js wet",
+      "module_ids": [
+        "domain/crossings",
+        "domain/drying",
+        "domain/timing",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "swap",
+      "name": "换笔时刻",
+      "entry": "浏览器工作流“换笔时刻”",
+      "steps": [
+        "比较前后笔具",
+        "核算换笔耗时"
+      ],
+      "success": "换笔延迟参与落笔时刻与预算",
+      "failure": "相同笔具不重复记费用",
+      "verification": "node tools/check.js swap",
+      "module_ids": [
+        "domain/timing",
+        "domain/schedule",
+        "domain/totals",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "budget",
+      "name": "耗时预算",
+      "entry": "浏览器工作流“耗时预算”",
+      "steps": [
+        "重新安排笔划",
+        "查看分项耗时和余额"
+      ],
+      "success": "抬笔、换笔、等干和落笔耗时分别显示",
+      "failure": "预算不能容纳完整笔划则保留未排作业",
+      "verification": "node tools/check.js budget",
+      "module_ids": [
+        "domain/schedule",
+        "domain/totals",
+        "domain/timing",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "timeline",
+      "name": "逐步校样",
+      "entry": "浏览器工作流“逐步校样”",
+      "steps": [
+        "选择执行步骤",
+        "检查已落笔及湿痕"
+      ],
+      "success": "湿痕按该步完成时间呈现",
+      "failure": "后续笔划只作为输入线，不计入已执行",
+      "verification": "node tools/check.js timeline",
+      "module_ids": [
+        "domain/inspect",
+        "domain/drawing",
+        "domain/controls",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "reverse",
+      "name": "换向检查",
+      "entry": "浏览器工作流“换向检查”",
+      "steps": [
+        "分别评估可逆笔划两向",
+        "查看采用方向"
+      ],
+      "success": "保留原笔划身份和选中起末端",
+      "failure": "不可逆笔划不进反向候选",
+      "verification": "node tools/check.js reverse",
+      "module_ids": [
+        "domain/orientations",
+        "domain/timing",
+        "domain/inspect",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "remaining",
+      "name": "未完成笔划",
+      "entry": "浏览器工作流“未完成笔划”",
+      "steps": [
+        "收紧预算",
+        "阅读未排项"
+      ],
+      "success": "报告剩余笔划基于已排前缀的最早完成时刻",
+      "failure": "超时笔划不进入清稿",
+      "verification": "node tools/check.js remaining",
+      "module_ids": [
+        "domain/schedule",
+        "domain/timing",
+        "domain/totals",
+        "domain/views"
+      ]
+    },
+    {
+      "id": "export",
+      "name": "交付执行稿",
+      "entry": "浏览器工作流“交付执行稿”",
+      "steps": [
+        "导出清稿和执行 JSON",
+        "核对已排名单"
+      ],
+      "success": "实际安排的路径与导出动作一致",
+      "failure": "有剩余笔划时标明部分完成",
+      "verification": "node tools/check.js export",
+      "module_ids": [
+        "domain/artifact",
+        "domain/drawing",
+        "domain/schedule",
+        "domain/views"
+      ]
+    }
+  ],
+  "complexity": {
+    "mechanisms": [
+      "笔划作业",
+      "抬笔行程",
+      "落笔顺序",
+      "湿墨交叉",
+      "换笔时刻",
+      "耗时预算",
+      "逐步校样",
+      "换向检查",
+      "未完成笔划",
+      "交付执行稿"
+    ]
+  }
+}
