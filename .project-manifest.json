@@ -27,6 +27,22 @@
       "file": "domain/drying.js"
     },
     {
+      "id": "domain/fill",
+      "file": "domain/fill.js"
+    },
+    {
+      "id": "domain/fillart",
+      "file": "domain/fillart.js"
+    },
+    {
+      "id": "domain/fillsample",
+      "file": "domain/fillsample.js"
+    },
+    {
+      "id": "domain/fillviews",
+      "file": "domain/fillviews.js"
+    },
+    {
       "id": "domain/format",
       "file": "domain/format.js"
     },
@@ -339,6 +355,101 @@
         "domain/schedule",
         "domain/views"
       ]
+    },
+    {
+      "id": "fill-job",
+      "name": "铺墨工单",
+      "entry": "浏览器工作流“铺墨工单”",
+      "steps": [
+        "载入铺墨素材",
+        "查看整块划分"
+      ],
+      "success": "各整块具备格数与格清单",
+      "failure": "拒绝重复或超二十个标记格",
+      "verification": "node tools/check.js fill-job",
+      "module_ids": [
+        "domain/fill",
+        "domain/fillviews",
+        "domain/fillart"
+      ]
+    },
+    {
+      "id": "fill-plan",
+      "name": "铺墨方案",
+      "entry": "浏览器工作流“铺墨方案”",
+      "steps": [
+        "编排交付整块与笔画",
+        "核算工时"
+      ],
+      "success": "涂满格数最多，并列取最短工时",
+      "failure": "预算容不下的整块不进入方案",
+      "verification": "node tools/check.js fill-plan",
+      "module_ids": [
+        "domain/fill",
+        "domain/fillviews"
+      ]
+    },
+    {
+      "id": "fill-sheet",
+      "name": "机时单",
+      "entry": "浏览器工作流“机时单”",
+      "steps": [
+        "查看逐动作的格心、朝向和时刻"
+      ],
+      "success": "机时单可按格心、朝向和时间重放",
+      "failure": "抬笔空行按实际格心计程",
+      "verification": "node tools/check.js fill-sheet",
+      "module_ids": [
+        "domain/fill",
+        "domain/fillviews"
+      ]
+    },
+    {
+      "id": "fill-review",
+      "name": "回看",
+      "entry": "浏览器工作流“回看”",
+      "steps": [
+        "选定回看时刻",
+        "检查已涂格"
+      ],
+      "success": "标示已涂格及未做整块",
+      "failure": "缺角整块留白，不计交付",
+      "verification": "node tools/check.js fill-review",
+      "module_ids": [
+        "domain/fill",
+        "domain/fillart",
+        "domain/fillviews"
+      ]
+    },
+    {
+      "id": "fill-final",
+      "name": "清稿",
+      "entry": "浏览器工作流“清稿”",
+      "steps": [
+        "查看铺墨清稿"
+      ],
+      "success": "清稿填实际整格",
+      "failure": "未做整块以红虚框标示",
+      "verification": "node tools/check.js fill-final",
+      "module_ids": [
+        "domain/fillart",
+        "domain/fillviews"
+      ]
+    },
+    {
+      "id": "fill-export",
+      "name": "交付铺墨稿",
+      "entry": "浏览器工作流“交付铺墨稿”",
+      "steps": [
+        "导出清稿 SVG 与机时单 JSON"
+      ],
+      "success": "导出动作与机时单一致",
+      "failure": "有未做整块时标明部分完成",
+      "verification": "node tools/check.js fill-export",
+      "module_ids": [
+        "domain/fillart",
+        "domain/fillviews"
+      ]
     }
   ],
   "complexity": {
@@ -352,7 +463,13 @@
       "逐步校样",
       "换向检查",
       "未完成笔划",
-      "交付执行稿"
+      "交付执行稿",
+      "铺墨工单",
+      "铺墨方案",
+      "机时单",
+      "回看",
+      "清稿",
+      "交付铺墨稿"
     ]
   }
 }

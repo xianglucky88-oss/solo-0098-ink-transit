@@ -46,6 +46,30 @@
     {
       "workflow_id": "export",
       "command": "node tools/check.js export"
+    },
+    {
+      "workflow_id": "fill-job",
+      "command": "node tools/check.js fill-job"
+    },
+    {
+      "workflow_id": "fill-plan",
+      "command": "node tools/check.js fill-plan"
+    },
+    {
+      "workflow_id": "fill-sheet",
+      "command": "node tools/check.js fill-sheet"
+    },
+    {
+      "workflow_id": "fill-review",
+      "command": "node tools/check.js fill-review"
+    },
+    {
+      "workflow_id": "fill-final",
+      "command": "node tools/check.js fill-final"
+    },
+    {
+      "workflow_id": "fill-export",
+      "command": "node tools/check.js fill-export"
     }
   ]
 }

@@ -1,7 +1,7 @@
 <!doctype html>
  <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>走笔校样台</title><link rel="stylesheet" href="./screen.css"></head>
  <body><header><h1>走笔校样台</h1><p>在落笔前审阅行程、换笔、墨干时刻与可交付的走笔序列。</p></header><main>
- <section id="controls" aria-label="操作"><div id="work-actions"></div><label>打开素材 <input id="source-file" type="file" accept=".json,application/json"></label><button id="reset" type="button">载入示例</button></section>
+ <section id="controls" aria-label="操作"><div id="work-actions"></div><label>打开素材 <input id="source-file" type="file" accept=".json,application/json"></label><button id="reset" type="button">载入示例</button><button id="reset-fill" type="button">载入铺墨示例</button></section>
  <nav id="workflows" aria-label="工作流"></nav>
  <p id="notice" role="status"></p><section id="workspace"><div id="proof"></div><aside><h2 id="view-title"></h2><div id="metrics"></div><p id="description"></p><section id="exports" aria-label="下载"></section></aside></section><div id="records"></div>
  <details><summary>素材 JSON</summary><label for="source-text">编辑素材后应用，同一份素材可切换不同工作流审阅。</label><textarea id="source-text" rows="9" spellcheck="false"></textarea><button id="apply" type="button">应用素材</button></details>
