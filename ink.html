@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>墨囊排程机时单 · 走笔校样台</title>
+<style>
+  :root { --ink:#1f2933; --muted:#6b7280; --line:#e3ded2; --paper:#fbfaf6; --accent:#2f5d8a; --bad:#b3261e; --good:#1b6b4f; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:system-ui,'Noto Sans CJK SC','PingFang SC',sans-serif; color:var(--ink); background:#f2efe7; }
+  header { padding:18px 24px 10px; }
+  header h1 { margin:0 0 4px; font-size:22px; }
+  header p { margin:0; color:var(--muted); font-size:14px; }
+  main { padding:0 24px 40px; display:grid; grid-template-columns:minmax(320px,420px) 1fr; gap:18px; align-items:start; }
+  .card { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px; }
+  label { font-size:13px; font-weight:600; display:block; margin:10px 0 6px; }
+  textarea { width:100%; font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; border:1px solid var(--line); border-radius:8px; padding:10px; resize:vertical; }
+  .row { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  button { border:1px solid var(--accent); background:var(--accent); color:#fff; border-radius:8px; padding:8px 14px; font-size:13px; cursor:pointer; }
+  button.ghost { background:#fff; color:var(--accent); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .banner { border-radius:10px; padding:12px 14px; font-size:15px; font-weight:700; margin-bottom:12px; }
+  .banner.ok { background:#e6f4ee; color:var(--good); border:1px solid #bfe3d4; }
+  .banner.no { background:#fbe9e7; color:var(--bad); border:1px solid #f0c4c0; }
+  .metrics { display:flex; flex-wrap:wrap; gap:10px; margin-bottom:12px; }
+  .metric { background:#fff; border:1px solid var(--line); border-radius:10px; padding:8px 12px; min-width:110px; }
+  .metric b { display:block; font-size:18px; }
+  .metric span { font-size:12px; color:var(--muted); }
+  #draft svg { width:100%; height:auto; border:1px solid var(--line); border-radius:10px; background:#fff; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; margin:8px 0 16px; }
+  th,td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:#f3efe4; position:sticky; top:0; }
+  pre.sheet { white-space:pre-wrap; word-break:break-word; background:#1f2933; color:#e8e4d8; border-radius:10px; padding:14px; font:12px/1.6 ui-monospace,Menlo,Consolas,monospace; max-height:520px; overflow:auto; }
+  h2 { font-size:16px; margin:18px 0 6px; }
+  .muted { color:var(--muted); font-size:12.5px; }
+  a.back { font-size:13px; color:var(--accent); text-decoration:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>墨囊排程 · 机时单回看</h1>
+  <p>有限墨囊工单的精确排程：必画笔画齐后最大化选画，再比完工与字典序。可回看每次换囊、废墨、每笔收笔余墨、各座库存与实际成稿。<a class="back" href="./index.html">← 返回走笔校样台</a></p>
+</header>
+<main>
+  <section class="card" aria-label="素材输入">
+    <label for="source">墨囊工单 JSON（version: 1）</label>
+    <textarea id="source" rows="18" spellcheck="false"></textarea>
+    <div class="row">
+      <button id="apply" type="button">求解并生成机时单</button>
+      <button id="demo85" class="ghost" type="button">验收 预算 8.5</button>
+      <button id="demo8" class="ghost" type="button">验收 预算 8（退单）</button>
+    </div>
+    <div class="row">
+      <button id="dl-json" class="ghost" type="button" disabled>下载机时单 JSON</button>
+      <button id="dl-svg" class="ghost" type="button" disabled>下载成稿 SVG</button>
+    </div>
+    <p id="notice" class="muted" role="status"></p>
+    <p class="muted">规则：下一笔前可在一座为即将使用的笔具换一次囊（耗一囊、补到上限，可提前换，废墨不回流）；余墨随笔留存；空走、换笔、等干不耗墨；落笔须够画整笔。退单不扣库存、不下发动作。</p>
+  </section>
+  <section>
+    <div id="summary"></div>
+    <div class="card" id="draft-card" hidden>
+      <h2 style="margin-top:0">实际成稿</h2>
+      <div id="draft"></div>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">机时单</h2>
+      <pre class="sheet" id="sheet">求解结果将显示在这里。</pre>
+    </div>
+    <div class="card">
+      <h2 style="margin-top:0">换囊记录与每笔余墨</h2>
+      <div id="tables"></div>
+    </div>
+  </section>
+</main>
+<script type="module" src="./ui/ink-workbench.js"></script>
+</body>
+</html>

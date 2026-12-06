@@ -157,6 +157,42 @@
     {
       "id": "ui/session",
       "file": "ui/session.js"
+    },
+    {
+      "id": "ui/ink-workbench",
+      "file": "ui/ink-workbench.js"
+    },
+    {
+      "id": "domain/ink/input",
+      "file": "domain/ink/input.js"
+    },
+    {
+      "id": "domain/ink/wet",
+      "file": "domain/ink/wet.js"
+    },
+    {
+      "id": "domain/ink/engine",
+      "file": "domain/ink/engine.js"
+    },
+    {
+      "id": "domain/ink/sample",
+      "file": "domain/ink/sample.js"
+    },
+    {
+      "id": "domain/ink/svg",
+      "file": "domain/ink/svg.js"
+    },
+    {
+      "id": "domain/ink/sheet",
+      "file": "domain/ink/sheet.js"
+    },
+    {
+      "id": "domain/ink/index",
+      "file": "domain/ink/index.js"
+    },
+    {
+      "id": "tools/ink",
+      "file": "tools/ink.js"
     }
   ],
   "workflows": [
@@ -339,6 +375,29 @@
         "domain/schedule",
         "domain/views"
       ]
+    },
+    {
+      "id": "ink",
+      "name": "墨囊排程",
+      "entry": "墨囊机时单页 ink.html 或 node tools/check.js ink",
+      "steps": [
+        "载入含笔容量/初余/耗墨率、补墨座库存与换囊时间的工单",
+        "预算内画齐必画笔并最大化选画笔",
+        "安排补墨座换囊、空程、换笔与湿碰等待",
+        "输出换囊位置/起止/废墨、每笔收笔余墨、各座库存与实际成稿",
+        "不能交时按超容量、缺库存、工时不足顺序诊断并退单"
+      ],
+      "success": "验收实例预算 8.5 得 6+√5 秒完工、A 收笔余墨 3、库存 0；预算 8 退单且不扣库存不下发动作",
+      "failure": "必画单笔超容量 / 放开工时仍缺库存 / 工时不足，退单不给部分清稿",
+      "verification": "node tools/check.js ink",
+      "module_ids": [
+        "domain/ink/input",
+        "domain/ink/engine",
+        "domain/ink/wet",
+        "domain/ink/sheet",
+        "domain/ink/svg",
+        "tools/ink"
+      ]
     }
   ],
   "complexity": {
@@ -352,7 +411,8 @@
       "逐步校样",
       "换向检查",
       "未完成笔划",
-      "交付执行稿"
+      "交付执行稿",
+      "墨囊补换与库存诊断"
     ]
   }
 }

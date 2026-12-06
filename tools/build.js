@@ -6,6 +6,6 @@ for (const path of sources)
     syntax(path);
 product.load(product.sample());
 await mkdir('dist', { recursive: true });
-for (const path of ['index.html', 'screen.css', 'domain', 'ui'])
+for (const path of ['index.html', 'ink.html', 'screen.css', 'domain', 'ui'])
     await cp(path, `dist/${path}`, { recursive: true });
 console.log(`Built ${sources.length} JavaScript modules and the browser assets.`);
