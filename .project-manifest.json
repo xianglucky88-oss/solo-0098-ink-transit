@@ -47,6 +47,10 @@
       "file": "domain/intersection.js"
     },
     {
+      "id": "domain/narrow-sheet",
+      "file": "domain/narrow-sheet.js"
+    },
+    {
       "id": "domain/orientations",
       "file": "domain/orientations.js"
     },
@@ -97,6 +101,10 @@
     {
       "id": "tools/modules",
       "file": "tools/modules.js"
+    },
+    {
+      "id": "tools/narrow-sheet-check",
+      "file": "tools/narrow-sheet-check.js"
     },
     {
       "id": "tools/serve",
@@ -338,6 +346,25 @@
         "domain/drawing",
         "domain/schedule",
         "domain/views"
+      ]
+    },
+    {
+      "id": "narrow-sheet",
+      "name": "窄幅跨幅交接",
+      "entry": "Node 验收脚本运行题给窄幅走笔机算例",
+      "steps": [
+        "枚举顺/反笔向与全部准许交接切分",
+        "按设备坐标偏移、停靠点空走和换纸耗时核算完工",
+        "按最早完工及破同分规则选择方案",
+        "生成甲、乙设备稿、共用机时单和保留段次的拼稿",
+        "预算不足时扣笔并保留原机位和纸幅"
+      ],
+      "success": "换纸 2/8/6 秒分别得到 24/34/32 秒选择，预算 23 秒时扣笔",
+      "failure": "预算不能收整笔时不生成执行动作且状态不变",
+      "verification": "node tools/narrow-sheet-check.js",
+      "module_ids": [
+        "domain/narrow-sheet",
+        "tools/narrow-sheet-check"
       ]
     }
   ],
