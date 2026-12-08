@@ -3,6 +3,10 @@
   "project_shape": "frontend",
   "modules": [
     {
+      "id": "domain/actions",
+      "file": "domain/actions.js"
+    },
+    {
       "id": "domain/artifact",
       "file": "domain/artifact.js"
     },
@@ -83,6 +87,10 @@
       "file": "domain/views.js"
     },
     {
+      "id": "domain/verify",
+      "file": "domain/verify.js"
+    },
+    {
       "id": "tools/assets",
       "file": "tools/assets.js"
     },
@@ -101,6 +109,10 @@
     {
       "id": "tools/serve",
       "file": "tools/serve.js"
+    },
+    {
+      "id": "tools/transit-check",
+      "file": "tools/transit-check.js"
     },
     {
       "id": "tools/usage-check",

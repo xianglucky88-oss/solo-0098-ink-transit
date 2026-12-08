@@ -4,9 +4,11 @@ import { draw } from './screen.js';
 import { bind } from './inputs.js';
 import { commands } from './commands.js';
 const state = createSession(product);
+const selectView = value => { state.view = value; render(); };
+const refreshView = () => draw(product, state, selectView);
 const render = () => {
-    draw(product, state, value => { state.view = value; render(); });
-    commands(product, state, render);
+    draw(product, state, selectView);
+    commands(product, state, render, refreshView);
 };
 bind(source => {
     replaceSource(product, state, source);
