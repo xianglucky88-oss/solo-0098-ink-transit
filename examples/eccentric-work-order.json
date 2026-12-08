@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "sheet": [220, 220],
+  "park": [0, 0],
+  "liftSpeed": 100,
+  "swap": 0,
+  "budget": 100,
+  "pens": [
+    { "id": "P", "color": "#111111", "speed": 10, "dry": 0, "group": "G" }
+  ],
+  "strokes": [
+    { "id": "折点碰夹示例", "pen": "P", "points": [[40, 50], [50, 50], [50, 60]], "reversible": false }
+  ],
+  "machine": {
+    "eccentricity": 10,
+    "initialAxis": [50, 50],
+    "encoderInitial": 0,
+    "angleUnit": "deg",
+    "rotationSpeed": 90,
+    "angleLimit": [-360, 360],
+    "clampRectangle": { "minX": 54.15, "minY": 54.15, "maxX": 57.16, "maxY": 57.16 },
+    "scales": [0, 90, 180]
+  }
+}

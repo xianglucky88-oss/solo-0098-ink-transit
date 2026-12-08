@@ -27,6 +27,10 @@
       "file": "domain/drying.js"
     },
     {
+      "id": "domain/eccentric",
+      "file": "domain/eccentric.js"
+    },
+    {
       "id": "domain/format",
       "file": "domain/format.js"
     },
@@ -45,6 +49,10 @@
     {
       "id": "domain/intersection",
       "file": "domain/intersection.js"
+    },
+    {
+      "id": "domain/machine-drawing",
+      "file": "domain/machine-drawing.js"
     },
     {
       "id": "domain/orientations",
@@ -93,6 +101,14 @@
     {
       "id": "tools/check",
       "file": "tools/check.js"
+    },
+    {
+      "id": "tools/eccentric",
+      "file": "tools/eccentric.js"
+    },
+    {
+      "id": "tools/eccentric-check",
+      "file": "tools/eccentric-check.js"
     },
     {
       "id": "tools/modules",
@@ -339,6 +355,29 @@
         "domain/schedule",
         "domain/views"
       ]
+    },
+    {
+      "id": "eccentric",
+      "name": "偏心机台",
+      "entry": "偏心笔座工单与设备稿回放",
+      "steps": [
+        "解析偏心距、初始轴心/编码器、转速、两圈角限、压夹矩形和安装刻度",
+        "为每个刻度按原逐笔规则计算合规笔向、顺逆转法和完工时刻",
+        "选择预算内落笔最多且总机时最少的刻度",
+        "导出笔尖清稿、所选刻度和可按时刻回放的设备序列"
+      ],
+      "success": "所选刻度满足数量/机时准则，全部落笔段和折点转向不碰压夹，卷绕状态连续",
+      "failure": "无合规转向或超预算的笔划进入余项；非法角限/初始角拒绝输入",
+      "verification": "node tools/check.js eccentric",
+      "module_ids": [
+        "domain/eccentric",
+        "domain/machine-drawing",
+        "domain/input",
+        "domain/pipeline",
+        "domain/artifact",
+        "domain/views",
+        "tools/eccentric-check"
+      ]
     }
   ],
   "complexity": {
@@ -352,7 +391,8 @@
       "逐步校样",
       "换向检查",
       "未完成笔划",
-      "交付执行稿"
+      "交付执行稿",
+      "偏心机台刻度选择与卷绕碰撞回放"
     ]
   }
 }

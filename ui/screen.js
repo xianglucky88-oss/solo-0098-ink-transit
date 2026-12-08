@@ -11,7 +11,7 @@ export function draw(product, state, select) {
     document.querySelector('#notice').textContent = state.message;
     document.querySelector('#description').textContent = result.description ?? '';
     metrics(result.metrics ?? []);
-    records(result.columns ?? [], result.rows ?? []);
+    records(result.tables ?? [[result.columns ?? [], result.rows ?? []]]);
     proof(result.art);
     exportsPanel(result.files ?? []);
 }

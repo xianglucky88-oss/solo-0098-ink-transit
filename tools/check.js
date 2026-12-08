@@ -2,6 +2,11 @@ import assert from 'node:assert/strict';
 import { product } from '../domain/product.js';
 import { verify } from './usage-check.js';
 const id = process.argv[2];
+if (id === 'eccentric') {
+    const { acceptanceChecks } = await import('./eccentric-check.js');
+    acceptanceChecks();
+    process.exit(0);
+}
 const views = id ? product.views.filter(view => view.id === id) : product.views;
 assert.ok(views.length, `Unknown workflow: ${id}`);
 for (const view of views) {

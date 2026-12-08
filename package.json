@@ -6,7 +6,11 @@
   "scripts": {
     "build": "node tools/build.js",
     "start": "node tools/serve.js",
-    "check": "node tools/check.js"
+    "check": "node tools/check.js",
+    "check:eccentric": "node tools/check.js eccentric",
+    "eccentric": "node tools/eccentric.js",
+    "eccentric:check": "node tools/eccentric-check.js",
+    "test": "node --test"
   },
   "engines": {
     "node": ">=20"
